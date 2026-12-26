@@ -1,0 +1,425 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Bûche Roulée Ferrero — Les Délices au Quotidien</title>
+  <meta name="description" content="Guide recette illustré en PDF de la Bûche Roulée Ferrero par Les Délices au Quotidien. Livré automatiquement par e-mail après paiement." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --paper: #fffcf7;
+      --linen: #f3eee4;
+      --sage-tint: #e8efe7;
+      --sand-tint: #eee8dc;
+      --brand: #2f6b48;
+      --brand-dark: #235236;
+      --terracotta: #b8522d;
+      --ink: #2d221b;
+      --muted: #72645a;
+      --line: #e6ded1;
+      --white: #ffffff;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .font-serif-ed { font-family: var(--serif); font-weight: 400; }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.45rem, 4.8vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.95rem, 3.6vw, 3.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--terracotta));
+      z-index: 70;
+      transition: width 0.08s linear;
+    }
+
+    .announce {
+      background: var(--brand);
+      color: #fffcf7;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      background: rgba(255, 252, 247, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(230, 222, 209, 0.8);
+    }
+
+    .btn-brand {
+      background: var(--brand);
+      color: #fffcf7;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .btn-brand:hover { background: var(--brand-dark); }
+    .btn-brand:active { transform: scale(0.99); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: rgba(45, 34, 27, 0.03);
+    }
+
+    .thumb-btn {
+      border: 1.5px solid transparent;
+      background: var(--linen);
+      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+    }
+    .thumb-btn:hover { border-color: rgba(47, 107, 72, 0.45); }
+    .thumb-btn.active {
+      border-color: var(--brand);
+      background: var(--sage-tint);
+    }
+
+    .step-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fffcf7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+    .accordion-item.open .accordion-body {
+      max-height: 900px;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.22s ease;
+    }
+
+    .drawer-backdrop {
+      background: rgba(45, 34, 27, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .reader-tab {
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .reader-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--brand);
+      font-weight: 500;
+    }
+
+    .mode-pill {
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mode-pill.active {
+      background: var(--ink);
+      color: #fffcf7;
+    }
+
+    .locked-blur {
+      filter: blur(4px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fffcf7;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      z-index: 90;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 30px rgba(45, 34, 27, 0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Announcement Bar (Simmerette style) -->
+  <div class="announce py-2.5 px-4 text-center">
+    <button type="button" id="announcePreviewBtn" class="inline-flex items-center gap-2 hover:underline cursor-pointer bg-transparent border-0 text-inherit uppercase tracking-[0.08em] text-[11.5px]">
+      <span>Recettes illustrées en PDF</span>
+      <span aria-hidden="true">✳</span>
+      <span>Envoi automatique par e-mail après paiement</span>
+    </button>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-1.5 no-underline shrink-0" style="color: var(--ink);">
+        <span class="font-serif-ed text-[22px] sm:text-[25px] tracking-[-0.02em] font-medium">Les Délices</span>
+        <span class="text-lg leading-none" style="color: var(--brand);" aria-hidden="true">✳</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm" style="color: var(--muted);" aria-label="Navigation principale">
+        <a href="#produit" class="hover:text-[#2d221b] transition-colors">La recette</a>
+        <a href="#extrait" class="hover:text-[#2d221b] transition-colors">Aperçu illustré</a>
+        <a href="#contenu" class="hover:text-[#2d221b] transition-colors">Dans le PDF</a>
+        <a href="#faq" class="hover:text-[#2d221b] transition-colors">Bon à savoir</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <label class="sr-only" for="currencySelect">Devise</label>
+        <select id="currencySelect" class="text-xs sm:text-sm bg-transparent border rounded-full px-2.5 py-1.5 cursor-pointer" style="border-color: var(--line); color: var(--ink);">
+          <option value="EUR">EUR €</option>
+          <option value="USD">USD $</option>
+          <option value="CAD">CAD $</option>
+        </select>
+
+        <button type="button" id="openCartBtn" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-sm font-medium cursor-pointer transition-colors hover:bg-[#f3eee4]" style="border-color: var(--line); color: var(--ink);">
+          <span>Panier</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] font-semibold" style="background: var(--brand); color: #fffcf7;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- TWO-COLUMN PRODUCT HERO (Exact Simmerette /cookbooks/pasta-please layout) -->
+    <section id="produit" class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-14 lg:pt-14 lg:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+        <!-- LEFT COLUMN: Media & 5 Thumbnail Tabs -->
+        <div class="lg:col-span-7">
+          <div class="relative rounded-[14px] overflow-hidden border" style="border-color: var(--line); background: var(--linen);">
+            <img id="heroMainImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img-key="hero" alt="La Bûche Roulée Ferrero" class="w-full aspect-[4/3] object-cover block" />
+            <button type="button" id="enlargeHeroBtn" class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background: rgba(255, 252, 247, 0.94); color: var(--ink); border: 1px solid var(--line);">
+              <span>＋</span>
+              <span>Agrandir</span>
+            </button>
+          </div>
+
+          <!-- 5 Thumbnail Tabs -->
+          <div id="galleryThumbs" class="grid grid-cols-5 gap-2 sm:gap-3 mt-3.5" role="tablist" aria-label="Galerie de la recette"></div>
+
+          <!-- Dynamic Gallery Caption -->
+          <p id="galleryCaption" class="text-xs sm:text-sm mt-3 leading-relaxed" style="color: var(--muted);"></p>
+        </div>
+
+        <!-- RIGHT COLUMN: Simmerette Buy Box -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <p class="text-[11px] uppercase tracking-[0.12em] font-medium mb-2.5" style="color: var(--brand);">
+            Les Délices au Quotidien · Guide Recette PDF
+          </p>
+
+          <h1 class="hero-title m-0 mb-3" style="color: var(--ink);">
+            La Bûche Roulée <em class="italic" style="color: var(--terracotta);">Ferrero.</em>
+          </h1>
+
+          <p class="text-base sm:text-[17px] leading-relaxed mb-6" style="color: var(--muted);">
+            Biscuit cacao ultra moelleux, chantilly mascarpone au Nutella, cœur croquant aux Ferrero Rocher et glaçage rocher chocolat au lait &amp; cacahuètes.
+          </p>
+
+          <!-- Price + Format row -->
+          <div class="flex items-baseline justify-between gap-4 pb-5 mb-5 border-b" style="border-color: var(--line);">
+            <div class="flex items-baseline gap-2.5">
+              <span id="heroPrice" class="font-serif-ed text-3xl sm:text-4xl" style="color: var(--ink);">4,90 €</span>
+              <span class="text-xs uppercase tracking-[0.08em] px-2 py-0.5 rounded-full font-medium" style="background: var(--sage-tint); color: var(--brand);">PDF HD</span>
+            </div>
+            <span class="text-xs sm:text-sm" style="color: var(--muted);">Fiche illustrée · 6 étapes</span>
+          </div>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="space-y-2.5 mb-3">
+            <button type="button" id="addMainProductBtn" class="btn-brand w-full py-3.5 px-6 rounded-[8px] font-medium text-sm sm:text-[15px] cursor-pointer flex items-center justify-center gap-2">
+              <span id="addMainBtnLabel">Ajouter au panier · 4,90 €</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" id="openReaderHeroBtn" class="btn-outline w-full py-3 px-6 rounded-[8px] font-medium text-sm cursor-pointer">
+              Voir un aperçu du guide
+            </button>
+          </div>
+
+          <p class="text-xs text-center mb-6 leading-relaxed" style="color: var(--muted);">
+            Le PDF complet est envoyé automatiquement par e-mail après validation du paiement.
+          </p>
+
+          <!-- 3-Column Metadata Strip (Exact Simmerette layout) -->
+          <div class="grid grid-cols-3 gap-3 py-4 px-4 rounded-[10px] mb-6 border" style="background: var(--linen); border-color: var(--line);">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.1em] font-semibold mb-1" style="color: var(--muted);">Temps estimé</div>
+              <div class="text-xs sm:text-sm font-medium" style="color: var(--ink);">45 min</div>
+              <div class="text-[11px]" style="color: var(--muted);">+ 3 h au frais</div>
+            </div>
+            <div class="border-l pl-3" style="border-color: var(--line);">
+              <div class="text-[10px] uppercase tracking-[0.1em] font-semibold mb-1" style="color: var(--muted);">Portions</div>
+              <div class="text-xs sm:text-sm font-medium" style="color: var(--ink);">8 à 10 parts</div>
+              <div class="text-[11px]" style="color: var(--muted);">Bûche 30 cm</div>
+            </div>
+            <div class="border-l pl-3" style="border-color: var(--line);">
+              <div class="text-[10px] uppercase tracking-[0.1em] font-semibold mb-1" style="color: var(--muted);">Matériel</div>
+              <div class="text-xs sm:text-sm font-medium" style="color: var(--ink);">Four + batteur</div>
+              <div class="text-[11px]" style="color: var(--muted);">Plaque 30×40</div>
+            </div>
+          </div>
+
+          <!-- Two Collapsible Accordions (Exact Simmerette layout — overview only, exact ratios in paid PDF) -->
+          <div class="border-t" style="border-color: var(--line);">
+            <div class="accordion-item border-b" style="border-color: var(--line);">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between text-left cursor-pointer bg-transparent border-0" aria-expanded="false">
+                <span class="text-sm font-medium" style="color: var(--ink);">Ingrédients &amp; matériel</span>
+                <svg class="accordion-chevron w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="pb-4 text-sm space-y-2.5" style="color: var(--muted);">
+                  <div>
+                    <strong style="color: var(--ink);">Ingrédients clés :</strong> Œufs, sucre, farine, cacao non sucré, mascarpone, crème liquide 30 %, sucre glace, Nutella, chocolat au lait, huile neutre, cacahuètes concassées, Ferrero Rocher et pralin.
+                  </div>
+                  <div class="text-xs">
+                    <strong style="color: var(--ink);">Matériel :</strong> Plaque de cuisson, papier sulfurisé, batteur électrique, torchon humide, grille et poche à douille.
+                  </div>
+                  <div class="text-xs italic" style="color: var(--brand);">
+                    Toutes les pesées exactes en grammes et les proportions détaillées sont incluses dans le PDF livré par e-mail après paiement.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-b" style="border-color: var(--line);">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between text-left cursor-pointer bg-transparent border-0" aria-expanded="false">
+                <span class="text-sm font-medium" style="color: var(--ink);">Livraison du PDF après paiement</span>
+                <svg class="accordion-chevron w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="pb-4 text-sm space-y-2" style="color: var(--muted);">
+                  <p class="m-0">Aucun fichier n’est accessible avant règlement. Dès que votre paiement est confirmé, notre prestataire de paiement vous envoie automatiquement le lien du guide PDF HD par e-mail.</p>
+                  <p class="m-0">Format haute définition lisible sur téléphone comme à l’impression (A4), avec pesées exactes, astuce anti-casse, temps de prise au froid et conseils de congélation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUMP LINKS BAR (Exact Simmerette style) -->
+    <div class="border-y" style="border-color: var(--line); background: var(--linen);">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs sm:text-sm" style="color: var(--muted);">
+        <a href="#extrait" class="hover:text-[#2d221b] transition-colors">Aperçu des étapes</a>
+        <a href="#contenu" class="hover:text-[#2d221b] transition-colors">Ce que contient le PDF</a>
+        <a href="#faq" class="hover:text-[#2d221b] transition-colors">Bon à savoir</a>
+      </div>
+    </div>
+
+    <!-- FROM THE SAMPLE RECIPE SECTION (Exact Simmerette 3-card teaser — no full recipe leak) -->
+    <section id="extrait" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--brand);">
+            Aperçu du guide illustré
+          </p>
+          <h2 class="section-title m-0" style="color: var(--ink);">
+            La Bûche Roulée Ferrero, <em class="italic" style="color: var(--terracotta);">pas à pas.</em>
+          </h2>
+        </div>
+        <button type="button" id="openReaderSectionBtn" class="btn-outline self-start md:self-auto px-5 py-2.5 rounded-full text-sm font-medium cursor-pointer inline-flex items-center gap-1.5">
+          <span>Voir l’aperçu</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="rounded-[12px] overflow-hidden border flex flex-col" style="background: var(--white); border-color: var(--line);">
+          <div class="relative">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img-key="chantilly" alt="Chantilly mascarpone au Nutella" class="w-full aspect-[4/3] object-cover block" />
+            <span class="step-badge absolute top-3.5 left-3.5 shadow-sm">02</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-serif-ed text-xl m-0 mb-2" style="color: var(--ink);">La chantilly Nutella ferme</h3>
+            <p class="text-sm m-0 leading-relaxed" style="color: var(--muted);">
+              Le bon équilibre mascarpone, crème froide et Nutella pour une garniture soyeuse qui tient parfaitement au pochage, sans gélatine.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="rounded-[12px] overflow-hidden border flex flex-col" style="background: var(--white); border-color: var(--line);">
+          <div class="relative">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img-key="montage" alt="Montage et roulage anti-casse" class="w-full aspect-[4/3] object-cover block" />
+            <span class="step-badge absolute top-3.5 left-3.5 shadow-sm">03</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-serif-ed text-xl m-0 mb-2" style="color: var(--ink);">Garnir &amp; rouler sans casser</h3>
+            <p class="text-sm m-0 leading-relaxed" style="color: var(--muted);">
+              Notre méthode simple pour garder un biscuit cacao souple, incorporer le cœur aux Ferrero écrasés et obtenir une spirale nette.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="rounded-[12px] overflow-hidden border flex flex-col" style="background: var(--white); border-color: var(--line);">
+          <div class="relative">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIA
