@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Bûche Roulée Ferrero — Les Délices au Quotidien</title>
+  <meta name="description" content="Guide recette illustré en PDF de la Bûche Roulée Ferrero par Les Délices au Quotidien. Livré automatiquement par e-mail après paiement." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --paper: #fffcf7;
+      --linen: #f3eee4;
+      --sage-tint: #e8efe7;
+      --sand-tint: #eee8dc;
+      --brand: #2f6b48;
+      --brand-dark: #235236;
+      --terracotta: #b8522d;
+      --ink: #2d221b;
+      --muted: #72645a;
+      --line: #e6ded1;
+      --white: #ffffff;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .font-serif-ed { font-family: var(--serif); font-weight: 400; }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.45rem, 4.8vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.95rem, 3.6vw, 3.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--terracotta));
+      z-index: 70;
+      transition: width 0.08s linear;
+    }
+
+    .announce {
+      background: var(--brand);
+      color: #fffcf7;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      background: rgba(255, 252, 247, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(230, 222, 209, 0.8);
+    }
+
+    .btn-brand {
+      background: var(--brand);
+      color: #fffcf7;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .btn-brand:hover { background: var(--brand-dark); }
+    .btn-brand:active { transform: scale(0.99); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: rgba(45, 34, 27, 0.03);
+    }
+
+    .thumb-btn {
+      border: 1.5px solid transparent;
+      background: var(--linen);
+      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+    }
+    .thumb-btn:hover { border-color: rgba(47, 107, 72, 0.45); }
+    .thumb-btn.active {
+      border-color: var(--brand);
+      background: var(--sage-tint);
+    }
+
+    .step-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fffcf7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+    .accordion-item.open .accordion-body {
+      max-height: 900px;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.22s ease;
+    }
+
+    .drawer-backdrop {
+      background: rgba(45, 34, 27, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .reader-tab {
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .reader-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--brand);
+      font-weight: 500;
+    }
+
+    .mode-pill {
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mode-pill.active {
+      background: var(--ink);
+      color: #fffcf7;
+    }
+
+    .locked-blur {
+      filter: blur(4px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fffcf7;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      z-index: 90;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 30px rgba(45, 34, 27, 0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Announcement Bar (Simmerette style) -->
+  <div class="announce py-2.5 px-4 text-center">
+    <button type="button" id="announcePreviewBtn" class="inline-flex items-center gap-2 hover:underline cursor-pointer bg-transparent border-0 text-inherit uppercase tracking-[0.08em] text-[11.5px]">
+      <span>Recettes illustrées en PDF</span>
+      <span aria-hidden="true">✳</span>
+      <span>Envoi automatique par e-mail après paiement</span>
+    </button>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-1.5 no-underline shrink-0" style="color: var(--ink);">
+        <span class="font-serif-ed text-[22px] sm:text-[25px] tracking-[-0.02em] font-medium">Les Délices</span>
+        <span class="text-lg leading-none" style="color: var(--brand);" aria-hidden="true">✳</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm" style="color: var(--muted);" aria-label="Navigation principale">
+        <a href="#produit" class="hover:text-[#2d221b] transition-colors">La recette</a>
+        <a href="#extrait" class="hover:text-[#2d221b] transition-colors">Aperçu illustré</a>
+        <a href="#contenu" class="hover:text-[#2d221b] transition-colors">Dans le PDF</a>
+        <a href="#faq" class="hover:text-[#2d221b] transition-colors">Bon à savoir</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <label class="sr-only" for="currencySelect">Devise</label>
+        <select id="currencySelect" class="text-xs sm:text-sm bg-transparent border rounded-full px-2.5 py-1.5 cursor-pointer" style="border-color: var(--line); color: var(--ink);">
+          <option value="EUR">EUR €</option>
+          <option value="USD">USD $</option>
+          <option value="CAD">CAD $</option>
+        </select>
+
+        <button type="button" id="openCartBtn" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-sm font-medium cursor-pointer transition-colors hover:bg-[#f3eee4]" style="border-color: var(--line); color: var(--ink);">
+          <span>Panier</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] font-semibold" style="background: var(--brand); color: #fffcf7;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- TWO-COLUMN PRODUCT HERO (Exact Simmerette /cookbooks/pasta-please layout) -->
+    <section id="produit" class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-14 lg:pt-14 lg:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+        <!-- LEFT COLUMN: Media & 5 Thumbnail Tabs -->
+        <div class="lg:col-span-7">
+          <div class="relative rounded-[14px] overflow-hidden border" style="border-color: var(--line); background: var(--linen);">
+            <img id="heroMainImg" src="./hero.jpg" alt="La Bûche Roulée Ferrero" class="w-full aspect-[4/3] object-cover block" />
+            <button type="button" id="enlargeHeroBtn" class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background: rgba(255, 252, 247, 0.94); color: var(--ink); border: 1px solid var(--line);">
+              <span>＋</span>
+              <span>Agrandir</span>
+            </button>
+          </div>
+
+          <!-- 5 Thumbnail Tabs -->
+          <div id="galleryThumbs" class="grid grid-cols-5 gap-2 sm:gap-3 mt-3.5" role="tablist" aria-label="Galerie de la recette"></div>
+
+          <!-- Dynamic Gallery Caption -->
+          <p id="galleryCaption" class="text-xs sm:text-sm mt-3 leading-relaxed" style="color: var(--muted);"></p>
+        </div>
+
+        <!-- RIGHT COLUMN: Simmerette Buy Box -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <p class="text-[11px] uppercase tracking-[0.12em] font-medium mb-2.5" style="color: var(--brand);">
+            Les Délices au Quotidien · Guide Recette PDF
+          </p>
+
+          <h1 class="hero-title m-0 mb-3" style="color: var(--ink);">
+            La Bûche Roulée <em class="italic" style="color: var(--terracotta);">Ferrero.</em>
+          </h1>
+
+          <p class="text-base sm:text-[17px] leading-relaxed mb-6" style="color: var(--muted);">
+            Biscuit cacao ultra moelleux, chantilly mascarpone au Nutella, cœur croquant aux Ferrero Rocher et glaçage rocher chocolat au lait &amp; cacahuètes.
+          </p>
+
+          <!-- Price + Format row -->
+          <div class="flex items-baseline justify-between gap-4 pb-5 mb-5 border-b" style="border-color: var(--line);">
+            <div class="flex items-baseline gap-2.5">
+              <span id="heroPrice" class="font-serif-ed text-3xl sm:text-4xl" style="color: var(--ink);">4,90 €</span>
+              <span class="text-xs uppercase tracking-[0.08em] px-2 py-0.5 rounded-full font-medium" style="background: var(--sage-tint); color: var(--brand);">PDF HD</span>
+            </div>
+            <span class="text-xs sm:text-sm" style="color: var(--muted);">Fiche illustrée · 6 étapes</span>
+          </div>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="space-y-2.5 mb-3">
+            <button type="button" id="addMainProductBtn" class="btn-brand w-full py-3.5 px-6 rounded-[8px] font-medium text-sm sm:text-[15px] cursor-pointer flex items-center justify-center gap-2">
+              <span id="addMainBtnLabel">Ajouter au panier · 4,90 €</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" id="openReaderHeroBtn" class="btn-outline w-full py-3 px-6 rounded-[8px] font-medium text-sm cursor-pointer">
+              Voir un aperçu du guide
+            </button>
+          </div>
+
+          <p class="text-xs text-center mb-6 leading-relaxed" style="color: var(--muted);">
+            Le PDF complet est envoyé automatiquement par e-mail après validation du paiement.
+          </p>
+
+          <!-- 3-Column Metadata Strip (Exact Simmerette layout) -->
+          <div class="grid grid-cols-3 gap-3 py-4 px-4 rounded-[10px] mb-6 border" style="background: var(--linen); border-color: var(--line);">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.1em] font-semibold mb-1" style="color: var(--muted);">Temps estimé</div>
+              <div class="text-xs sm:text-sm font-medium" style="color: var(--ink);">45 min</div>
+              <div class="text-[11px]" style="color: var(--muted);">+ 3 h au frais</div>
+            </div>
+            <div class="border-l pl-3" style="border-color: var(--line);">
+              <div class="text-[10px] uppercase tracking-[0.1em] font-semibold mb-1" style="color: var(--muted);">Portions</div>
+              <div class="text-xs sm:text-sm font-medium" style="color: var(--ink);">8 à 10 parts</div>
+              <div class="text-[11px]" style="color: var(--muted);">Bûche 30 cm</div>
+            </div>
+            <div class="border-l pl-3" style="border-color: var(--line);">
+              <div class="text-[10px] uppercase tracking-[0.1em] font-semibold mb-1" style="color: var(--muted);">Matériel</div>
+              <div class="text-xs sm:text-sm font-medium" style="color: var(--ink);">Four + batteur</div>
+              <div class="text-[11px]" style="color: var(--muted);">Plaque 30×40</div>
+            </div>
+          </div>
+
+          <!-- Two Collapsible Accordions (Exact Simmerette layout — overview only, exact ratios in paid PDF) -->
+          <div class="border-t" style="border-color: var(--line);">
+            <div class="accordion-item border-b" style="border-color: var(--line);">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between text-left cursor-pointer bg-transparent border-0" aria-expanded="false">
+                <span class="text-sm font-medium" style="color: var(--ink);">Ingrédients &amp; matériel</span>
+                <svg class="accordion-chevron w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="pb-4 text-sm space-y-2.5" style="color: var(--muted);">
+                  <div>
+                    <strong style="color: var(--ink);">Ingrédients clés :</strong> Œufs, sucre, farine, cacao non sucré, mascarpone, crème liquide 30 %, sucre glace, Nutella, chocolat au lait, huile neutre, cacahuètes concassées, Ferrero Rocher et pralin.
+                  </div>
+                  <div class="text-xs">
+                    <strong style="color: var(--ink);">Matériel :</strong> Plaque de cuisson, papier sulfurisé, batteur électrique, torchon humide, grille et poche à douille.
+                  </div>
+                  <div class="text-xs italic" style="color: var(--brand);">
+                    Toutes les pesées exactes en grammes et les proportions détaillées sont incluses dans le PDF livré par e-mail après paiement.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-b" style="border-color: var(--line);">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between text-left cursor-pointer bg-transparent border-0" aria-expanded="false">
+                <span class="text-sm font-medium" style="color: var(--ink);">Livraison du PDF après paiement</span>
+                <svg class="accordion-chevron w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="pb-4 text-sm space-y-2" style="color: var(--muted);">
+                  <p class="m-0">Aucun fichier n’est accessible avant règlement. Dès que votre paiement est confirmé, notre prestataire de paiement vous envoie automatiquement le lien du guide PDF HD par e-mail.</p>
+                  <p class="m-0">Format haute définition lisible sur téléphone comme à l’impression (A4), avec pesées exactes, astuce anti-casse, temps de prise au froid et conseils de congélation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUMP LINKS BAR (Exact Simmerette style) -->
+    <div class="border-y" style="border-color: var(--line); background: var(--linen);">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs sm:text-sm" style="color: var(--muted);">
+        <a href="#extrait" class="hover:text-[#2d221b] transition-colors">Aperçu des étapes</a>
+        <a href="#contenu" class="hover:text-[#2d221b] transition-colors">Ce que contient le PDF</a>
+        <a href="#faq" class="hover:text-[#2d221b] transition-colors">Bon à savoir</a>
+      </div>
+    </div>
+
+    <!-- FROM THE SAMPLE RECIPE SECTION (Exact Simmerette 3-card teaser — no full recipe leak) -->
+    <section id="extrait" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--brand);">
+            Aperçu du guide illustré
+          </p>
+          <h2 class="section-title m-0" style="color: var(--ink);">
+            La Bûche Roulée Ferrero, <em class="italic" style="color: var(--terracotta);">pas à pas.</em>
+          </h2>
+        </div>
+        <button type="button" id="openReaderSectionBtn" class="btn-outline self-start md:self-auto px-5 py-2.5 rounded-full text-sm font-medium cursor-pointer inline-flex items-center gap-1.5">
+          <span>Voir l’aperçu</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="rounded-[12px] overflow-hidden border flex flex-col" style="background: var(--white); border-color: var(--line);">
+          <div class="relative">
+            <img src="./chantilly.jpg" alt="Chantilly mascarpone au Nutella" class="w-full aspect-[4/3] object-cover block" />
+            <span class="step-badge absolute top-3.5 left-3.5 shadow-sm">02</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-serif-ed text-xl m-0 mb-2" style="color: var(--ink);">La chantilly Nutella ferme</h3>
+            <p class="text-sm m-0 leading-relaxed" style="color: var(--muted);">
+              Le bon équilibre mascarpone, crème froide et Nutella pour une garniture soyeuse qui tient parfaitement au pochage, sans gélatine.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="rounded-[12px] overflow-hidden border flex flex-col" style="background: var(--white); border-color: var(--line);">
+          <div class="relative">
+            <img src="./montage.jpg" alt="Montage et roulage anti-casse" class="w-full aspect-[4/3] object-cover block" />
+            <span class="step-badge absolute top-3.5 left-3.5 shadow-sm">03</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-serif-ed text-xl m-0 mb-2" style="color: var(--ink);">Garnir &amp; rouler sans casser</h3>
+            <p class="text-sm m-0 leading-relaxed" style="color: var(--muted);">
+              Notre méthode simple pour garder un biscuit cacao souple, incorporer le cœur aux Ferrero écrasés et obtenir une spirale nette.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="rounded-[12px] overflow-hidden border flex flex-col" style="background: var(--white); border-color: var(--line);">
+          <div class="relative">
+            <img src="./glacage.jpg" alt="Glaçage rocher brillant" class="w-full aspect-[4/3] object-cover block" />
+            <span class="step-badge absolute top-3.5 left-3.5 shadow-sm">05</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-serif-ed text-xl m-0 mb-2" style="color: var(--ink);">Le glaçage rocher croquant</h3>
+            <p class="text-sm m-0 leading-relaxed" style="color: var(--muted);">
+              La température idéale et le bon ratio chocolat au lait, huile neutre et éclats croquants pour un enrobage net en une seule passe.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <p class="text-xs sm:text-sm mt-6 text-center" style="color: var(--muted);">
+        Les pesées exactes et les 6 étapes détaillées sont réservées au guide PDF complet, envoyé par e-mail après paiement.
+      </p>
+    </section>
+
+    <!-- NUMBERED GUIDE OVERVIEW (Exact Simmerette numbered list aesthetic) -->
+    <section id="contenu" class="py-16 lg:py-24 border-t" style="background: var(--linen); border-color: var(--line);">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <p class="text-[11px] uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--brand);">
+          Inclus dans votre e-mail après paiement
+        </p>
+        <h2 class="section-title m-0 mb-8" style="color: var(--ink);">
+          Tout ce que contient le guide PDF.
+        </h2>
+
+        <div class="border-t" style="border-color: var(--line);">
+          <div class="py-4 border-b flex items-baseline gap-5" style="border-color: var(--line);">
+            <span class="font-mono text-xs shrink-0" style="color: var(--brand);">01</span>
+            <div class="flex-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif-ed text-lg sm:text-xl" style="color: var(--ink);">Liste complète des ingrédients &amp; pesées en grammes</span>
+              <span class="text-xs" style="color: var(--muted);">Matériel + allergènes</span>
+            </div>
+          </div>
+          <div class="py-4 border-b flex items-baseline gap-5" style="border-color: var(--line);">
+            <span class="font-mono text-xs shrink-0" style="color: var(--brand);">02</span>
+            <div class="flex-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif-ed text-lg sm:text-xl" style="color: var(--ink);">Le biscuit cacao aérien &amp; souple</span>
+              <span class="text-xs" style="color: var(--muted);">Cuisson précise + roulage à chaud</span>
+            </div>
+          </div>
+          <div class="py-4 border-b flex items-baseline gap-5" style="border-color: var(--line);">
+            <span class="font-mono text-xs shrink-0" style="color: var(--brand);">03</span>
+            <div class="flex-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif-ed text-lg sm:text-xl" style="color: var(--ink);">La chantilly mascarpone au Nutella</span>
+              <span class="text-xs" style="color: var(--muted);">Texture ferme sans gélatine</span>
+            </div>
+          </div>
+          <div class="py-4 border-b flex items-baseline gap-5" style="border-color: var(--line);">
+            <span class="font-mono text-xs shrink-0" style="color: var(--brand);">04</span>
+            <div class="flex-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif-ed text-lg sm:text-xl" style="color: var(--ink);">Montage aux Ferrero écrasés &amp; repos au froid</span>
+              <span class="text-xs" style="color: var(--muted);">Astuce anti-casse + prise 3 h</span>
+            </div>
+          </div>
+          <div class="py-4 border-b flex items-baseline gap-5" style="border-color: var(--line);">
+            <span class="font-mono text-xs shrink-0" style="color: var(--brand);">05</span>
+            <div class="flex-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif-ed text-lg sm:text-xl" style="color: var(--ink);">Glaçage rocher croquant &amp; pochage pâtissier</span>
+              <span class="text-xs" style="color: var(--muted);">Chocolat au lait + éclats + pralin</span>
+            </div>
+          </div>
+          <div class="py-4 border-b flex items-baseline gap-5" style="border-color: var(--line);">
+            <span class="font-mono text-xs shrink-0" style="color: var(--brand);">06</span>
+            <div class="flex-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif-ed text-lg sm:text-xl" style="color: var(--ink);">Guide de conservation &amp; congélation</span>
+              <span class="text-xs" style="color: var(--muted);">Préparation la veille incluse</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION ("Bon à savoir.") -->
+    <section id="faq" class="max-w-3xl mx-auto px-5 sm:px-8 py-16 lg:py-24">
+      <h2 class="section-title m-0 mb-8" style="color: var(--ink);">Bon à savoir.</h2>
+      <div id="faqList" class="border-t" style="border-color: var(--line);"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Clean public footer — no admin or payment settings exposed to visitors) -->
+  <footer class="border-t py-10 px-5 sm:px-8" style="border-color: var(--line); background: var(--paper);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--muted);">
+      <div class="flex items-center gap-2">
+        <span class="font-serif-ed text-base" style="color: var(--ink);">Les Délices au Quotidien</span>
+        <span>·</span>
+        <span>Guides recettes PDF · Envoi automatique par e-mail après paiement</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://fr.pinterest.com/Lesdelicesauquotidien" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--ink);">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER CART DRAWER (Simmerette "Your bag" style) -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Votre panier">
+    <div id="cartBackdrop" class="drawer-backdrop absolute inset-0"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md flex flex-col shadow-2xl" style="background: var(--paper);">
+      <div class="px-6 py-5 border-b flex items-center justify-between" style="border-color: var(--line);">
+        <h3 id="cartDrawerTitle" class="font-serif-ed text-2xl m-0" style="color: var(--ink);">Votre panier</h3>
+        <button type="button" id="closeCartBtn" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#f3eee4] cursor-pointer bg-transparent border-0 text-lg" aria-label="Fermer le panier">✕</button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+
+      <div id="cartFooter" class="px-6 py-5 border-t space-y-3" style="border-color: var(--line); background: var(--linen);">
+        <div class="flex items-baseline justify-between">
+          <span class="text-sm font-medium" style="color: var(--muted);">Sous-total</span>
+          <span id="cartTotal" class="font-serif-ed text-2xl" style="color: var(--ink);">0 €</span>
+        </div>
+
+        <button type="button" id="checkoutBtn" class="btn-brand w-full py-3.5 rounded-[8px] font-medium text-sm cursor-pointer flex items-center justify-center gap-2">
+          <span id="checkoutBtnText">Payer en toute sécurité</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="text-[11px] text-center m-0 leading-relaxed" style="color: var(--muted);">
+          Le PDF vous est envoyé automatiquement par e-mail par notre prestataire de paiement dès validation.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SIMMERETTE "TAKE A LOOK INSIDE" TEASER PREVIEW MODAL (Full recipe locked behind payment) -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Aperçu du guide">
+    <div id="readerBackdrop" class="drawer-backdrop absolute inset-0"></div>
+    <div class="relative w-full max-w-4xl max-h-[92vh] rounded-[16px] overflow-hidden flex flex-col shadow-2xl border" style="background: var(--paper); border-color: var(--line);">
+      <!-- Modal Header: Tabs (left) + View Mode Toggle (right) -->
+      <div class="px-4 sm:px-6 pt-4 pb-3 border-b flex flex-wrap items-center justify-between gap-3" style="border-color: var(--line); background: var(--paper);">
+        <div class="flex items-center gap-5" role="tablist" aria-label="Pages de l'aperçu">
+          <button type="button" class="reader-tab active pb-2 text-sm cursor-pointer bg-transparent border-0" data-reader-tab="0">Aperçu ingrédients</button>
+          <button type="button" class="reader-tab pb-2 text-sm cursor-pointer bg-transparent border-0" data-reader-tab="1">Aperçu étapes</button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="inline-flex p-1 rounded-full border text-xs" style="background: var(--linen); border-color: var(--line);">
+            <button type="button" id="modeIllustratedBtn" class="mode-pill active px-3 py-1 rounded-full cursor-pointer border-0">Page illustrée</button>
+            <button type="button" id="modeEasyReadBtn" class="mode-pill px-3 py-1 rounded-full cursor-pointer border-0 bg-transparent" style="color: var(--ink);">Texte facile à lire</button>
+          </div>
+          <button type="button" id="closeReaderBtn" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#f3eee4] cursor-pointer bg-transparent border-0 text-base" aria-label="Fermer l'aperçu">✕</button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="readerContent" class="flex-1 overflow-y-auto p-5 sm:p-8"></div>
+
+      <!-- Modal Footer -->
+      <div class="px-4 sm:px-6 py-3.5 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--line); background: var(--linen);">
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="readerPrevBtn" class="w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer bg-white hover:bg-[#f3eee4]" style="border-color: var(--line);" aria-label="Page précédente">←</button>
+          <span id="readerPageCounter" class="text-xs font-medium min-w-[48px] text-center" style="color: var(--muted);">1 sur 2</span>
+          <button type="button" id="readerNextBtn" class="w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer bg-white hover:bg-[#f3eee4]" style="border-color: var(--line);" aria-label="Page suivante">→</button>
+        </div>
+
+        <button type="button" id="readerAddCartBtn" class="btn-brand px-5 py-2.5 rounded-[8px] text-xs sm:text-sm font-medium cursor-pointer">
+          Débloquer le PDF · 4,90 €
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL (for "+ Agrandir") -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image agrandie">
+    <div id="lightboxBackdrop" class="drawer-backdrop absolute inset-0"></div>
+    <div class="relative max-w-4xl w-full rounded-[14px] overflow-hidden shadow-2xl border" style="background: var(--paper); border-color: var(--line);">
+      <button type="button" id="closeLightboxBtn" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer border shadow-sm" style="background: rgba(255, 252, 247, 0.94); border-color: var(--line);" aria-label="Fermer">✕</button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[82vh] object-contain block" />
+      <p id="lightboxCaption" class="text-xs sm:text-sm px-5 py-3 m-0 border-t" style="border-color: var(--line); color: var(--muted);"></p>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const IMG = {
+      hero: './hero.jpg',
+      ingredients: './ingredients.jpg',
+      chantilly: './chantilly.jpg',
+      montage: './montage.jpg',
+      glacage: './glacage.jpg',
+    };
+
+    /* =========================================================================
+       ADMIN-ONLY PAYMENT CONFIGURATION (Source-code only — never editable by visitors)
+       -------------------------------------------------------------------------
+       IMPORTANT: Keep your actual PDF file uploaded ONLY inside Payhip (or your
+       automated PayPal delivery tool), NOT in your public GitHub repository.
+       When a customer pays, Payhip / PayPal automatically emails them the PDF.
+
+       HOW TO CONNECT (edit here in GitHub / index.html):
+       1) PAYHIP (Recommended — handles Card + PayPal + automatic PDF email delivery):
+          - Set provider: 'payhip'
+          - Paste your Payhip product URL in payhip.productUrl
+            Example: 'https://payhip.com/b/xY9zA'
+       2) PAYPAL BUSINESS (Payment Link with Guest Card Checkout):
+          - Set provider: 'paypal'
+          - Paste your PayPal Business Payment Link in paypal.paymentLinkUrl
+            Example: 'https://www.paypal.com/ncp/payment/XXXXXXXXX'
+            OR paste a classic Hosted Button ID in paypal.hostedButtonId.
+       ========================================================================= */
+    const PAYMENT_CONFIG = Object.freeze({
+      provider: 'payhip', // 'payhip' | 'paypal'
+      payhip: Object.freeze({
+        productUrl: 'https://payhip.com/b/aCIh0' // Live Payhip product checkout URL
+      }),
+      paypal: Object.freeze({
+        paymentLinkUrl: '', // <-- ADMIN: Paste your live PayPal Business Payment Link here
+        hostedButtonId: ''  // <-- ADMIN (optional): Classic PayPal Hosted Button ID
+      }),
+      product: Object.freeze({
+        id: 'buche-roulee-ferrero-pdf',
+        title: 'La Bûche Roulée Ferrero',
+        subtitle: 'Guide recette illustré · PDF envoyé par e-mail',
+        priceEur: 4.90
+      })
+    });
+
+    const CURRENCIES = {
+      EUR: { symbol: '€', rate: 1, after: true },
+      USD: { symbol: '$', rate: 1.09, after: false },
+      CAD: { symbol: '$ CA', rate: 1.48, after: true }
+    };
+
+    const GALLERY_ITEMS = [
+      {
+        label: 'La bûche',
+        src: IMG.hero,
+        caption: 'Le résultat final : biscuit cacao moelleux, chantilly mascarpone Nutella, glaçage rocher croustillant et demi-Ferrero Rocher.'
+      },
+      {
+        label: 'Ingrédients',
+        src: IMG.ingredients,
+        caption: 'Aperçu des ingrédients du quotidien. Les pesées exactes en grammes sont incluses dans le PDF envoyé après paiement.'
+      },
+      {
+        label: 'Chantilly',
+        src: IMG.chantilly,
+        caption: 'La chantilly mascarpone au Nutella : ferme, soyeuse et prête en quelques minutes sans gélatine.'
+      },
+      {
+        label: 'Montage',
+        src: IMG.montage,
+        caption: 'Garnissage généreux aux Ferrero Rocher écrasés et technique de roulage serré sans jamais casser le biscuit.'
+      },
+      {
+        label: 'Glaçage',
+        src: IMG.glacage,
+        caption: 'Glaçage rocher brillant au chocolat au lait et éclats croquants, coulé sur la bûche bien froide.'
+      }
+    ];
+
+    // Public teaser preview data only — exact quantities & full steps 2–6 live exclusively in the paid PDF emailed after checkout
+    const PREVIEW_DATA = {
+      ingredientGroups: [
+        {
+          group: 'Biscuit cacao moelleux',
+          items: ['Œufs frais + blancs montés', 'Sucre en poudre', 'Farine de blé', 'Cacao en poudre non sucré']
+        },
+        {
+          group: 'Chantilly mascarpone & Nutella',
+          items: ['Mascarpone bien froid', 'Crème liquide entière 30 % MG', 'Sucre glace', 'Nutella', 'Ferrero Rocher écrasés']
+        },
+        {
+          group: 'Glaçage rocher & finition',
+          items: ['Chocolat au lait', 'Huile neutre', 'Cacahuètes ou noisettes concassées', 'Demi-Ferrero Rocher & pralin']
+        }
+      ],
+      equipment: 'Plaque 30×40 cm, papier sulfurisé, batteur électrique, torchon propre légèrement humide, film alimentaire, grille et poche à douille.',
+      allergens: 'Œufs, gluten (blé), lait (mascarpone, crème, chocolat au lait), fruits à coque (noisettes), arachides (cacahuètes).',
+      step1Teaser: {
+        num: 1,
+        title: 'Préparer le biscuit cacao aérien (extrait)',
+        img: IMG.ingredients,
+        text: 'Le secret d’une bûche qui ne craque jamais au roulage commence par la cuisson rapide du biscuit cacao et son enroulage immédiat à chaud dans un torchon légèrement humide. Retrouvez les pesées exactes, la température et le timing précis dans le guide PDF complet.'
+      },
+      lockedSteps: [
+        { num: 2, title: 'Monter la chantilly mascarpone au Nutella' },
+        { num: 3, title: 'Garnir aux Ferrero écrasés et rouler sans casser' },
+        { num: 4, title: 'Temps de prise au froid & maintien parfait' },
+        { num: 5, title: 'Couler le glaçage rocher brillant' },
+        { num: 6, title: 'Pochage final, décor & guide de congélation' }
+      ]
+    };
+
+    const FAQS = [
+      {
+        q: 'Comment vais-je recevoir mon guide PDF après paiement ?',
+        a: 'Le PDF n’est jamais accessible avant règlement. Immédiatement après validation de votre paiement, notre prestataire de paiement (Payhip ou PayPal) vous envoie automatiquement par e-mail le lien de téléchargement sécurisé vers votre guide PDF HD.'
+      },
+      {
+        q: 'Peut-on congeler la bûche roulée Ferrero ?',
+        a: 'Oui ! Le guide PDF inclut une fiche dédiée à la préparation la veille et à la congélation (avant glaçage) pour conserver tout le croustillant du glaçage rocher le jour J.'
+      },
+      {
+        q: 'Puis-je payer par carte bancaire sans compte PayPal ?',
+        a: 'Oui. Vous pouvez régler directement par carte bancaire (Visa, Mastercard) ou via votre compte PayPal en toute sécurité.'
+      },
+      {
+        q: 'Puis-je remplacer les cacahuètes par des noisettes dans le glaçage ?',
+        a: 'Tout à fait ! Les noisettes torréfiées concassées fonctionnent à merveille et les deux variantes sont précisées dans le PDF.'
+      },
+      {
+        q: 'Y a-t-il un abonnement caché ?',
+        a: 'Jamais. Vous payez une seule fois et le fichier PDF reçu par e-mail vous appartient à vie.'
+      }
+    ];
+
+    const state = {
+      currency: 'EUR',
+      activeThumb: 0,
+      cart: [],
+      readerTab: 0,
+      readerMode: 'illustrated' // 'illustrated' | 'easy'
+    };
+
+    try {
+      const savedCart = localStorage.getItem('ldaq_buche_cart_v2');
+      if (savedCart) {
+        const parsed = JSON.parse(savedCart);
+        if (Array.isArray(parsed)) {
+          const match = parsed.find(i => i && i.id === PAYMENT_CONFIG.product.id);
+          const qty = match ? Math.min(99, Math.max(0, Math.floor(Number(match.qty) || 0))) : 0;
+          if (qty > 0) {
+            state.cart = [{
+              id: PAYMENT_CONFIG.product.id,
+              title: PAYMENT_CONFIG.product.title,
+              subtitle: PAYMENT_CONFIG.product.subtitle,
+              priceEur: PAYMENT_CONFIG.product.priceEur,
+              img: IMG.hero,
+              qty
+            }];
+          }
+        }
+      }
+    } catch (e) {}
+
+    function saveCart() {
+      try { localStorage.setItem('ldaq_buche_cart_v2', JSON.stringify(state.cart)); } catch (e) {}
+    }
+
+    function formatPrice(eurAmount) {
+      const cur = CURRENCIES[state.currency] || CURRENCIES.EUR;
+      const val = Math.round(eurAmount * cur.rate * 100) / 100;
+      const formatted = val.toFixed(2).replace('.', ',');
+      return cur.after ? `${formatted} ${cur.symbol}` : `${cur.symbol}${formatted}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    function updatePricesEverywhere() {
+      const priceStr = formatPrice(PAYMENT_CONFIG.product.priceEur);
+      document.getElementById('heroPrice').textContent = priceStr;
+      document.getElementById('addMainBtnLabel').textContent = `Ajouter au panier · ${priceStr}`;
+      document.getElementById('readerAddCartBtn').textContent = `Débloquer le PDF · ${priceStr}`;
+      renderCart();
+    }
+
+    /* ---------------- GALLERY ---------------- */
+    function renderGallery() {
+      const item = GALLERY_ITEMS[state.activeThumb] || GALLERY_ITEMS[0];
+      const mainImg = document.getElementById('heroMainImg');
+      mainImg.src = item.src;
+      mainImg.alt = item.label + ' — La Bûche Roulée Ferrero';
+      document.getElementById('galleryCaption').textContent = item.caption;
+
+      const wrap = document.getElementById('galleryThumbs');
+      wrap.innerHTML = GALLERY_ITEMS.map((g, i) => `
+        <button type="button" class="thumb-btn ${i === state.activeThumb ? 'active' : ''} rounded-[10px] p-1 text-left cursor-pointer" data-thumb-idx="${i}" role="tab" aria-selected="${i === state.activeThumb}">
+          <img src="${g.src}" alt="${g.label}" class="w-full aspect-[4/3] object-cover rounded-[7px] block mb-1" />
+          <span class="block text-[10.5px] sm:text-[11px] font-medium truncate text-center" style="color: var(--ink);">${g.label}</span>
+        </button>
+      `).join('');
+
+      wrap.querySelectorAll('[data-thumb-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeThumb = Number(btn.dataset.thumbIdx);
+          renderGallery();
+        });
+      });
+    }
+
+    /* ---------------- ACCORDIONS & FAQ ---------------- */
+    function initAccordions(root = document) {
+      root.querySelectorAll('.accordion-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.accordion-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById('faqList');
+      container.innerHTML = FAQS.map(f => `
+        <div class="accordion-item border-b" style="border-color: var(--line);">
+          <button type="button" class="accordion-trigger w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer bg-transparent border-0" aria-expanded="false">
+            <span class="font-serif-ed text-lg sm:text-xl" style="color: var(--ink);">${f.q}</span>
+            <svg class="accordion-chevron w-4 h-4 shrink-0" style="color: var(--muted);" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p class="pb-5 m-0 text-sm sm:text-[15px] leading-relaxed" style="color: var(--muted);">${f.a}</p>
+          </div>
+        </div>
+      `).join('');
+      initAccordions(container);
+    }
+
+    /* ---------------- CART & SECURE CHECKOUT (Payhip / PayPal Business) ---------------- */
+    function addMainProductToCart() {
+      const p = PAYMENT_CONFIG.product;
+      const existing = state.cart.find(i => i.id === p.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: p.id,
+          title: p.title,
+          subtitle: p.subtitle,
+          priceEur: p.priceEur,
+          img: IMG.hero,
+          qty: 1
+        });
+      }
+      saveCart();
+      renderCart();
+      openCart();
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCountBadge').textContent = String(count);
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      if (!state.cart.length) {
+        container.innerHTML = `
+          <div class="py-12 text-center space-y-3">
+            <p class="font-serif-ed text-xl m-0" style="color: var(--ink);">Votre panier est vide.</p>
+            <p class="text-sm m-0" style="color: var(--muted);">Ajoutez la fiche illustrée de la Bûche Roulée Ferrero pour la recevoir par e-mail après paiement.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      const subtotalEur = state.cart.reduce((s, i) => s + PAYMENT_CONFIG.product.priceEur * i.qty, 0);
+      document.getElementById('cartTotal').textContent = formatPrice(subtotalEur);
+
+      container.innerHTML = state.cart.map(item => `
+        <div class="flex gap-4 pb-4 border-b" style="border-color: var(--line);">
+          <img src="${item.img}" alt="${item.title}" class="w-20 h-20 rounded-[8px] object-cover shrink-0 border" style="border-color: var(--line);" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-serif-ed text-lg m-0 leading-snug" style="color: var(--ink);">${item.title}</h4>
+              <span class="text-sm font-medium shrink-0" style="color: var(--ink);">${formatPrice(PAYMENT_CONFIG.product.priceEur * item.qty)}</span>
+            </div>
+            <p class="text-xs m-0 mt-0.5" style="color: var(--muted);">${item.subtitle}</p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="inline-flex items-center border rounded-full" style="border-color: var(--line);">
+                <button type="button" class="px-2.5 py-0.5 text-sm cursor-pointer bg-transparent border-0" data-qty-dec="${item.id}" aria-label="Diminuer la quantité">−</button>
+                <span class="px-2 text-xs font-medium">${item.qty}</span>
+                <button type="button" class="px-2.5 py-0.5 text-sm cursor-pointer bg-transparent border-0" data-qty-inc="${item.id}" aria-label="Augmenter la quantité">+</button>
+              </div>
+              <button type="button" class="text-xs underline cursor-pointer bg-transparent border-0" style="color: var(--muted);" data-remove-id="${item.id}">Retirer</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-qty-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.cart.find(i => i.id === btn.dataset.qtyDec);
+          if (!item) return;
+          item.qty -= 1;
+          if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== item.id);
+          saveCart();
+          renderCart();
+        });
+      });
+
+      container.querySelectorAll('[data-qty-inc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.cart.find(i => i.id === btn.dataset.qtyInc);
+          if (!item) return;
+          item.qty += 1;
+          saveCart();
+          renderCart();
+        });
+      });
+
+      container.querySelectorAll('[data-remove-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cart = state.cart.filter(i => i.id !== btn.dataset.removeId);
+          saveCart();
+          renderCart();
+        });
+      });
+    }
+
+    function openCart() {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleSecureCheckout() {
+      if (PAYMENT_CONFIG.provider === 'payhip') {
+        const url = (PAYMENT_CONFIG.payhip.productUrl || '').trim();
+        if (url && /^https:\/\/payhip\.com\/b\/[A-Za-z0-9_-]+$/i.test(url)) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+          showToast('Redirection vers le paiement sécurisé Payhip…');
+          return;
+        }
+      } else if (PAYMENT_CONFIG.provider === 'paypal') {
+        const link = (PAYMENT_CONFIG.paypal.paymentLinkUrl || '').trim();
+        const btnId = (PAYMENT_CONFIG.paypal.hostedButtonId || '').trim();
+        if (link && /^https?:\/\//i.test(link)) {
+          window.open(link, '_blank', 'noopener,noreferrer');
+          showToast('Redirection vers le paiement sécurisé PayPal Business…');
+          return;
+        }
+        if (btnId) {
+          const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=${encodeURIComponent(btnId)}`;
+          window.open(paypalUrl, '_blank', 'noopener,noreferrer');
+          showToast('Redirection vers le paiement sécurisé PayPal Business…');
+          return;
+        }
+      }
+      // Clean customer-facing fallback if owner hasn't added the live checkout URL yet
+      showToast('Le paiement en ligne arrive très bientôt. Merci de votre patience !');
+    }
+
+    /* ---------------- SIMMERETTE TEASER PREVIEW MODAL (Paid PDF locked) ---------------- */
+    function renderReader() {
+      document.querySelectorAll('[data-reader-tab]').forEach(tab => {
+        tab.classList.toggle('active', Number(tab.dataset.readerTab) === state.readerTab);
+      });
+      document.getElementById('modeIllustratedBtn').classList.toggle('active', state.readerMode === 'illustrated');
+      document.getElementById('modeEasyReadBtn').classList.toggle('active', state.readerMode === 'easy');
+      document.getElementById('readerPageCounter').textContent = `${state.readerTab + 1} sur 2`;
+
+      const content = document.getElementById('readerContent');
+      const priceStr = formatPrice(PAYMENT_CONFIG.product.priceEur);
+
+      if (state.readerTab === 0) {
+        const groupsHtml = PREVIEW_DATA.ingredientGroups.map(g => {
+          const rows = g.items.map(name => `
+            <div class="flex items-center justify-between gap-4 py-2.5 border-b" style="border-color: var(--line);">
+              <span class="text-sm font-medium" style="color: var(--ink);">${name}</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full" style="background: var(--linen); color: var(--muted);">🔒 Dans le PDF</span>
+            </div>
+          `).join('');
+          return `
+            <div class="mb-6">
+              <h4 class="text-[11px] uppercase tracking-[0.12em] font-semibold mb-2" style="color: var(--brand);">${g.group}</h4>
+              <div class="border-t" style="border-color: var(--line);">${rows}</div>
+            </div>
+          `;
+        }).join('');
+
+        content.innerHTML = `
+          <div class="max-w-2xl mx-auto">
+            <div class="mb-6">
+              <p class="text-[11px] uppercase tracking-[0.12em] font-semibold m-0 mb-1" style="color: var(--muted);">Aperçu · La Bûche Roulée Ferrero</p>
+              <h3 class="font-serif-ed text-3xl m-0" style="color: var(--ink);">Ce qu’il vous faut</h3>
+              <p class="text-xs sm:text-sm mt-1.5 m-0" style="color: var(--muted);">
+                Les quantités exactes en grammes sont débloquées dans le guide PDF envoyé par e-mail après paiement.
+              </p>
+            </div>
+
+            ${state.readerMode === 'illustrated' ? `
+              <img src="${IMG.ingredients}" alt="Ingrédients de la Bûche Roulée Ferrero" class="w-full aspect-[16/9] object-cover rounded-[12px] mb-6 border" style="border-color: var(--line);" />
+            ` : ''}
+
+            ${groupsHtml}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+              <div class="p-4 rounded-[10px] border" style="background: var(--linen); border-color: var(--line);">
+                <div class="text-[10.5px] uppercase tracking-[0.12em] font-semibold mb-1.5" style="color: var(--brand);">Matériel utilisé</div>
+                <p class="text-xs sm:text-sm m-0 leading-relaxed" style="color: var(--ink);">${PREVIEW_DATA.equipment}</p>
+              </div>
+              <div class="p-4 rounded-[10px] border" style="background: var(--linen); border-color: var(--line);">
+                <div class="text-[10.5px] uppercase tracking-[0.12em] font-semibold mb-1.5" style="color: var(--terracotta);">Allergènes</div>
+                <p class="text-xs sm:text-sm m-0 leading-relaxed" style="color: var(--ink);">${PREVIEW_DATA.allergens}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // TAB 1: Step 1 Teaser + Locked Steps 2–6
+      const s1 = PREVIEW_DATA.step1Teaser;
+      const lockedList = PREVIEW_DATA.lockedSteps.map(ls => `
+        <div class="flex items-center justify-between gap-3 py-2.5 border-b text-sm" style="border-color: var(--line);">
+          <div class="flex items-center gap-3">
+            <span class="step-badge opacity-70">${ls.num}</span>
+            <span class="font-medium" style="color: var(--ink);">${ls.title}</span>
+          </div>
+          <span class="text-xs shrink-0" style="color: var(--muted);">🔒 PDF</span>
+        </div>
+      `).join('');
+
+      content.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.12em] font-semibold m-0 mb-1" style="color: var(--brand);">Extrait du guide PDF</p>
+            <h3 class="font-serif-ed text-2xl sm:text-3xl m-0" style="color: var(--ink);">Aperçu des étapes</h3>
+          </div>
+
+          ${state.readerMode === 'illustrated' ? `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center p-4 sm:p-5 rounded-[12px] border" style="background: var(--white); border-color: var(--line);">
+              <div class="md:col-span-5 relative">
+                <img src="${s1.img}" alt="${s1.title}" class="w-full aspect-[4/3] object-cover rounded-[10px] block" />
+                <span class="step-badge absolute top-2.5 left-2.5 shadow-sm">1</span>
+              </div>
+              <div class="md:col-span-7">
+                <h4 class="font-serif-ed text-xl sm:text-2xl m-0 mb-2" style="color: var(--ink);">${s1.title}</h4>
+                <p class="text-sm m-0 leading-relaxed" style="color: var(--muted);">${s1.text}</p>
+              </div>
+            </div>
+          ` : `
+            <div class="p-5 sm:p-6 rounded-[12px] border" style="background: var(--white); border-color: var(--line);">
+              <div class="font-semibold text-base mb-1.5" style="color: var(--ink);">1. ${s1.title}</div>
+              <p class="text-sm m-0 leading-relaxed" style="color: var(--muted);">${s1.text}</p>
+            </div>
+          `}
+
+          <div class="rounded-[14px] p-5 sm:p-6 border" style="background: var(--linen); border-color: var(--line);">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <div class="text-xs uppercase tracking-[0.1em] font-semibold mb-1" style="color: var(--terracotta);">Suite réservée au guide PDF</div>
+                <h4 class="font-serif-ed text-xl sm:text-2xl m-0" style="color: var(--ink);">Étapes 2 à 6 + pesées exactes</h4>
+              </div>
+              <button type="button" id="readerUnlockBtn" class="btn-brand px-4 py-2.5 rounded-[8px] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
+                Obtenir le PDF · ${priceStr} →
+              </button>
+            </div>
+            <div class="border-t" style="border-color: var(--line);">${lockedList}</div>
+            <p class="text-xs m-0 mt-4 leading-relaxed" style="color: var(--muted);">
+              Le PDF complet vous est envoyé automatiquement par e-mail dès confirmation de votre paiement sécurisé.
+            </p>
+          </div>
+        </div>
+      `;
+
+      const unlockBtn = document.getElementById('readerUnlockBtn');
+      if (unlockBtn) {
+        unlockBtn.addEventListener('click', () => {
+          closeReader();
+          addMainProductToCart();
+        });
+      }
+    }
+
+    function openReader(tabIdx = 0) {
+      state.readerTab = tabIdx;
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderReader();
+    }
+    function closeReader() {
+      document.getElementById('readerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /* ---------------- LIGHTBOX ---------------- */
+    function openLightbox() {
+      const item = GALLERY_ITEMS[state.activeThumb] || GALLERY_ITEMS[0];
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxImg').alt = item.label;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /* ---------------- INIT EVENTS ---------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('img[data-img-key]').forEach(img => {
+        const k = img.dataset.imgKey;
+        if (IMG[k]) img.src = IMG[k];
+      });
+
+      renderGallery();
+      renderFaqs();
+      initAccordions(document.getElementById('produit'));
+      updatePricesEverywhere();
+
+      document.getElementById('currencySelect').addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        updatePricesEverywhere();
+      });
+
+      document.getElementById('addMainProductBtn').addEventListener('click', addMainProductToCart);
+      document.getElementById('readerAddCartBtn').addEventListener('click', () => {
+        closeReader();
+        addMainProductToCart();
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+      document.getElementById('checkoutBtn').addEventListener('click', handleSecureCheckout);
+
+      document.getElementById('announcePreviewBtn').addEventListener('click', () => openReader(0));
+      document.getElementById('openReaderHeroBtn').addEventListener('click', () => openReader(0));
+      document.getElementById('openReaderSectionBtn').addEventListener('click', () => openReader(1));
+      document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
+      document.getElementById('readerBackdrop').addEventListener('click', closeReader);
+
+      document.querySelectorAll('[data-reader-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.readerTab = Number(tab.dataset.readerTab);
+          renderReader();
+        });
+      });
+      document.getElementById('modeIllustratedBtn').addEventListener('click', () => {
+        state.readerMode = 'illustrated';
+        renderReader();
+      });
+      document.getElementById('modeEasyReadBtn').addEventListener('click', () => {
+        state.readerMode = 'easy';
+        renderReader();
+      });
+      document.getElementById('readerPrevBtn').addEventListener('click', () => {
+        state.readerTab = (state.readerTab + 1) % 2;
+        renderReader();
+      });
+      document.getElementById('readerNextBtn').addEventListener('click', () => {
+        state.readerTab = (state.readerTab + 1) % 2;
+        renderReader();
+      });
+
+      document.getElementById('enlargeHeroBtn').addEventListener('click', openLightbox);
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCart();
+          closeReader();
+          closeLightbox();
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+        document.getElementById('scrollProgress').style.width = `${pct}%`;
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
